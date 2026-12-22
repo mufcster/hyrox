@@ -142,7 +142,10 @@ h2.sec{font-size:26px;margin:18px 0 4px}
     <div class="meta" id="wMeta"></div>
   </div>
   <div class="focus" id="wFocus"></div>
+  <div id="wSafe"></div>
+  <p class="note" id="wAny"></p>
   <div id="wSessions"></div>
+  <div id="wRules"></div>
   <div class="log">
     <h3>Week log</h3>
     <div class="row">
@@ -167,7 +170,7 @@ h2.sec{font-size:26px;margin:18px 0 4px}
     <span><i style="background:var(--spec)"></i>Specific</span>
     <span><i style="background:var(--taper)"></i>Taper and race</span>
   </div>
-  <p class="note">Tap a week to open it. Lighter weeks cut volume about 25–30%.</p>
+  <p class="note">Tap a week to open it. Lighter weeks cut volume about 30%.</p>
   <div id="planList"></div>
 </section>
 
@@ -188,7 +191,7 @@ h2.sec{font-size:26px;margin:18px 0 4px}
     <p class="note">Your ticks and results are saved automatically. A backup lets you move them to another browser or a home-screen copy of the app.</p>
     <div class="btnrow"><button class="btn" id="backupBtn">Copy backup</button><button class="btn" id="restoreOpen">Restore from backup</button></div>
     <span class="note" id="backupMsg"></span>
-    <p class="note">App version: 7 Dec 2026, re-entry weeks 8–9, Checkpoint 1 moved to week 10</p>
+    <p class="note">App version: 22 Dec 2026, PDF running plan at full distance, race week for Fri 16 Apr</p>
     <textarea id="restoreBox" aria-label="Paste a backup here" placeholder="Paste a backup here, then tap Restore"></textarea>
     <button class="btn primary" id="restoreBtn" style="display:none;margin-top:8px">Restore</button>
   </div>
@@ -223,35 +226,27 @@ var PH = {F:{name:"Foundation",c:"var(--found)"},B:{name:"Build",c:"var(--build)
 var BTXT = {
   F:"Pull-ups or lat pulldown 3 × 8–10, deadlift 3 × 6–8, bench or dumbbell press 3 × 8–10, overhead press 3 × 8, one-arm row 3 × 10, split squat 3 × 8 per leg, farmers carry 3 × 40 m, dead hangs 3 × 30 s, 5–8 min core.",
   B:"Pull-ups 4 × 5–6 (weighted when 10 are clean), deadlift 4 × 4–6, bench 3 × 5 (maintenance), overhead press 4 × 6, row 4 × 8, front or split squat 3 × 6, heavier farmers carry 4 × 40 m, dead hangs 3 × 45 s, anti-rotation core.",
-  S:"Pull-ups 3 × 5, deadlift 3 × 3–5, bench 3 × 5, overhead press 3 × 5, row 3 × 8, split squat 2 × 8 per leg, race-weight carries after short runs, dead hangs 2 × 45 s, 5 min core.",
+  S:"Pull-ups 3 × 5, deadlift 3 × 3–5, bench 3 × 5, overhead press 3 × 5, row 3 × 8, split squat 2 × 8 per leg, race-weight carries, dead hangs 2 × 45 s, 5 min core.",
   T:"Short version: 2–3 sets of the main pull, push and hinge at moderate weight. Nothing to failure."
 };
 var B2TXT = {
-  F:"Second strength session: pull-ups or lat pulldown 3 × 8, overhead or dumbbell press 3 × 8, one-arm row 3 × 10, dead hangs 3 × 30 s, farmers carry 3 × 40 m, slow calf raises 3 × 15, 5 min core. Legs light: no heavy deadlift or squat today, the long run is tomorrow.",
-  B:"Second strength session: pull-ups 4 × 5 (weighted when 10 are clean), overhead press 3 × 6, row 4 × 8, dead hangs 3 × 45 s, heavier farmers carry 3 × 40 m, slow calf raises 3 × 15, anti-rotation core. Legs light: no heavy deadlift or squat today, the long run is tomorrow.",
-  S:"Second strength session: pull-ups 3 × 5, overhead press 3 × 5, row 3 × 8, dead hangs 2 × 45 s, calf raises 3 × 15, 5 min core. Legs light: nothing heavy the day before the long run.",
+  F:"Second strength session: pull-ups or lat pulldown 3 × 8, overhead or dumbbell press 3 × 8, one-arm row 3 × 10, dead hangs 3 × 30 s, farmers carry 3 × 40 m, slow calf raises 3 × 15, 5 min core. Legs light: no heavy deadlift or squat the day before the long run.",
+  B:"Second strength session: pull-ups 4 × 5 (weighted when 10 are clean), overhead press 3 × 6, row 4 × 8, dead hangs 3 × 45 s, heavier farmers carry 3 × 40 m, slow calf raises 3 × 15, anti-rotation core. Legs light: no heavy deadlift or squat.",
+  S:"Second strength session: pull-ups 3 × 5, overhead press 3 × 5, row 3 × 8, dead hangs 2 × 45 s, calf raises 3 × 15, 5 min core. Legs light: no heavy deadlift or squat.",
   T:"Short version: 2 sets each of pull-up, press and row at moderate weight, calf raises 2 × 15. Nothing to failure. Optional."
 };
 var ETXT = "30–40 min easy run (about 6:50–7:20/km) plus 10–15 min mobility, or an Engine or Core & Mobility class. Skip it when tired.";
 var ETXT2 = "Core & Mobility class, or 30 min easy bike or row plus 10 min core endurance (curl-up, side plank, bird dog). No running on this day. Skip it when tired.";
 var REST = " Sunday is a full rest day (cold plunge or sauna are fine).";
 
-// Week-specific overrides for weeks 8 and 10 (B, A, C, B2 text and titles)
+// Week-specific overrides for week 8
 var OV = {
   8:{
     B:"Re-entry: use the loads from Fri 4 Dec and add 2.5 kg only on lifts that felt easy. Heavy deadlifts and squats only if the back is symptom-free. Pull-ups or lat pulldown 3 × 8–10, deadlift 3 × 6–8, bench or dumbbell press 3 × 8–10, overhead press 3 × 8, one-arm row 3 × 10, split squat 3 × 8 per leg, farmers carry 3 × 40 m, dead hangs 3 × 30 s, 5–8 min core. Add slow calf raises: 3 × 15, straight and bent knee."
-  },
-  10:{
-    Bt:"Checkpoint 1: strength tests",
-    B:"Checkpoint 1, part 1 (Mon 21 Dec): bench press 5RM (ramp up, stop when form breaks), max strict pull-ups, then 100 wall balls for time (6 kg, rests allowed). Write all three into the Data tab. No finisher today. Only test if weeks 8–9 went normally; otherwise repeat week 8 and test in week 11.",
-    At:"Checkpoint 1: 5K time trial",
-    Ct:"Checkpoint 1: sled and deadlift",
-    C:"Checkpoint 1, part 3 (Thu 24 Dec): 50 m sled push for time (write down the real sled load), then 5RM deadlift only if the back is symptom-free. Easy warm-up first. No wall ball finisher.",
-    B2:"Christmas: optional light session (upper body and pulling, legs light) or rest."
   }
 };
 
-// n, phase, km, light, focus, A, C, Dmin
+// n, phase, km, light, focus, A, C, Dmin (A, C and Dmin only for weeks 1–9; weeks 10–26 are in PLAN)
 var W = [
  [1,"F",14,0,"Baseline mostly done (strength, stations, body scan). Remaining: the 5K time trial. Otherwise easy only.",null,null,null],
  [2,"F",16,0,"Station technique week.","6 × 2 min brisk (about 6:00–6:15/km), 2 min easy jog between. 10 min easy before and after.","Technique on every station at light load: SkiErg, sled push and pull, row, wall balls, lunges. Foundational class is ideal.",40],
@@ -262,23 +257,23 @@ var W = [
  [7,"F",0,0,"Travel week (4-day trip): Foundational class and strength done, no running logged. Tick what you did; the plan restarts in week 8.","4 × 3 min at about 5:25–5:35/km (about 5K pace), 90 s easy jog between. Start each rep at the slower end and hold the same pace to the last rep. 10–15 min easy before and after, plus 4 strides.","5 rounds: 500 m easy run + one station at light load. Burpee broad jumps in normal sets if Achilles pain stays at 3/10 or less.",40],
  [8,"F",11,0,"Re-entry 1: your last logged run was 6 Nov. Check Achilles and lower back (0–3/10, no extra morning stiffness) before every session; above 3/10 means easy running or bike only. Brisk, not fast: no catching up.","10 min easy, 6 × 2 min brisk at 5:35–5:50/km, 90 s easy jog between, 8–10 min easy (about 5.5 km). Run only if Achilles and back are 3/10 or less.","Foundational class. Burpee broad jumps: short sets only (for example 3 × 10 m) if Achilles pain stays at 3/10 or less.",40],
  [9,"F",12,0,"Re-entry 2: 4 × 3 min at 5K pace, long run 45 min. Only if week 8 had A, C and D done and Achilles and back were 3/10 or less; otherwise repeat week 8.","4 × 3 min at about 5:25–5:35/km (about 5K pace), 90 s easy jog between. Start each rep at the slower end and hold the same pace to the last rep. 10–15 min easy before and after, plus 4 strides.","5 rounds: 500 m easy run + one station at moderate load. Burpee broad jumps in normal sets if Achilles pain stays at 3/10 or less.",45],
- [10,"F",13,0,"Checkpoint 1 (Christmas, volume flat): Mon 21 bench 5RM, pull-ups, 100 wall balls; Tue 22 5K; Thu 24 sled push and deadlift 5RM if the back is symptom-free; Sat 26 long run.","Checkpoint 1, part 2 (Tue 22 Dec): 5K time trial, outdoors or on the treadmill at 1% without holding the rails. 15 min easy warm-up, then the hardest steady pace you can hold; note average and max heart rate. Run only if Achilles and back are 3/10 or less.","",45],
- [11,"B",14,0,"Build starts. 1 km repeats and the first full 1 km runs after stations.","5 × 1 km at about 5:40–5:50/km, 90 s jog.","4 rounds: 1 km run + station at 70–80% of race load.",45],
- [12,"B",11,1,"Lighter week: mobility and technique.","4 × 1 km relaxed at about 5:40–5:50/km.","Light technique, all stations.",35],
- [13,"B",16,0,"6 × 1 km; strength builds.","6 × 1 km at about 5:40–5:50/km, 90 s jog.","5 rounds: 1 km run + station at about 80% load.",45],
- [14,"B",17,0,"Longer threshold blocks; heavy sled and carries.","3 × 2 km at about 5:50–6:00/km, 2 min jog.","Heavy sled push and pull plus 2 × 24–32 kg carries, intervals with short runs.",55],
- [15,"B",19,0,"Long run with a steady finish; first taste of all eight stations in one session.","6 × 1 km at about 5:35–5:45/km, 90 s jog.","All 8 stations at about 50% volume, 500 m–1 km run between.",65],
- [16,"B",16,1,"Lighter week with Checkpoint 2.","10K time trial (checkpoint).","Station benchmarks: 1,000 m SkiErg, 1,000 m row, 50 m sled push, 100 wall balls.",30],
- [17,"S",21,0,"Half simulation: 4 runs + 4 stations at your doubles share. Weekly km are provisional until Checkpoint 1.","6 × 1 km at 5:35–5:45/km.","HALF SIMULATION: runs 1–4 and stations 1–4 at race load and your planned share. Record splits.",75],
- [18,"S",23,0,"Race-pace running; wall ball and lunge fatigue.","8 × 1 km at race pace (about 6:05–6:20/km), 60 s rest.","Lunges and wall balls after 1 km runs, 4 rounds.",80],
- [19,"S",25,0,"Peak week.","8 × 1 km at race pace, 60 s rest.","Sled, carry and wall ball circuit with 1 km runs.",75],
- [20,"S",19,1,"Lighter week before the full simulation.","5 × 1 km at race pace.","Light technique.",60],
- [21,"S",26,0,"Full simulation, ideally with your partner.","4 × 1 km at race pace, easy otherwise.","FULL SIMULATION: all 8 runs and your share of every station. Practise fuelling and transitions. Record splits.",70],
- [22,"S",28,0,"Fix whatever the simulation exposed.","3 × 2 km at race pace, 2 min jog.","Target your weakest 2–3 stations, each after a 1 km run.",80],
- [23,"S",28,0,"Final sharpener.","6 × 1 km at race pace.","4 stations + 4 runs at race pace.",75],
- [24,"T",21,0,"Volume cut about 25%, intensity kept. Confirm race plan with partner.","5 × 1 km at race pace.","3–4 stations at race pace, short runs between.",60],
- [25,"T",15,0,"Short, sharp sessions only. Practise race fuel and sleep.","4 × 1 km at race pace plus strides.","Light touch: 2–3 stations, low volume.",45],
- [26,"T",10,0,"Race week. Fresh legs beat extra fitness now.",null,null,null]
+ [10,"F",18,0,"Restart on the PDF running plan; run 1 is done (Mon 21 Dec). Light strength and technique, no tests.",null,null,null],
+ [11,"F",20.4,0,"Technique on stations; upper-body strength, legs light.",null,null,null],
+ [12,"F",23.5,0,"Technique on stations; upper-body strength, legs light.",null,null,null],
+ [13,"F",16,1,"Lighter week with Checkpoint 1: sled push, deadlift, bench, pull-ups and 100 wall balls. If weeks 11–12 were not normal, the tests wait and the HYROX session is light technique.",null,null,null],
+ [14,"B",24.5,0,"Build starts: heavy sled and carries, and the first easy run straight after stations.",null,null,null],
+ [15,"B",25,0,"All 8 stations at about 50% volume. Heaviest strength week of the block.",null,null,null],
+ [16,"B",26.5,0,"Checkpoint 2: station tests and second body scan, with reduced strength.",null,null,null],
+ [17,"S",19,1,"Lighter week: half simulation and strength retests.",null,null,null],
+ [18,"S",26.5,0,"Lunges and wall balls, then the easy run.",null,null,null],
+ [19,"S",27.5,0,"Sled, carry and wall balls, then the easy run. Peak strength week.",null,null,null],
+ [20,"S",27.5,0,"Moderate stations and transitions, no strength increase.",null,null,null],
+ [21,"S",18.5,1,"Lighter week with the 5K time trial.",null,null,null],
+ [22,"S",30,0,"Full simulation. The hardest week: put the quality run, the simulation and the long run at least one day apart.",null,null,null],
+ [23,"S",29.5,0,"Fix weaknesses from the simulation. Last hard HYROX session.",null,null,null],
+ [24,"T",31.5,0,"Biggest running week, while strength and stations taper. Check with the physio and race strategist before it.",null,null,null],
+ [25,"T",21.5,0,"Short, sharp sessions; running tapers. Practise race fuel and sleep.",null,null,null],
+ [26,"T",6.4,0,"Race week: the race is Fri 16 Apr, about 13:00. Fresh legs beat extra fitness now. The order matters this week, so follow the days. No strength, hard classes or new food, shoes or supplements.",null,null,null]
 ];
 var W1S = [
  {k:"t1",t:"5K time trial",d:"Mon",x:"Flat route, rested, hardest steady pace you can hold. Wear a watch and note average and max heart rate.",ess:1},
@@ -288,14 +283,75 @@ var W1S = [
  {k:"t5",t:"Body composition scan",d:"any morning",x:"Bodymaja or similar: morning, fasted, no hard training the day before.",ess:0},
  {k:"E",t:"Easy run",d:"optional",x:"20–30 min very easy if you feel good. Skip it the day before a test.",ess:0}
 ];
+// Paces used in weeks 10–26: change them here after each checkpoint
+var PACE={easy:"6:50–7:20/km",steady:"6:30–6:45/km",tempo:"5:50–6:05/km",int:"5:40–5:50/km",k5:"5:25–5:35/km",race:"6:05–6:20/km"};
 var W26S = [
- {k:"a1",t:"Activation run",d:"Tue",x:"20 min easy, 4 × 1 min at race pace, 4 strides.",ess:1},
- {k:"a2",t:"Activation and stations",d:"Thu",x:"15 min easy, 2 short station touches (e.g. 250 m SkiErg, 10 wall balls), strides. Done in 30 min.",ess:1},
- {k:"rest",t:"Rest day before race",d:"day before",x:"Walk, eat carbohydrate-rich meals, lay out kit, early night.",ess:1},
- {k:"race",t:"RACE: HYROX Helsinki Doubles",d:"16–18 Apr",x:"Follow the Race tab: warm-up, pacing, split plan, fuel.",ess:1}
+ {k:"r0",t:"Rest",d:"Mon 12 Apr",x:"5–10 min mobility.",ess:0},
+ {k:"a1",t:"Taper 400s",d:"Tue 13 Apr · 6.4 km",x:"1.5 km easy, 6 × 400 m at race pace ("+PACE.race+", not faster) with 200 m jog after each, 1.3 km easy. If Tuesday is not possible, do it on Monday; not later than Tuesday.",ess:1},
+ {k:"a2",t:"Activation, no running",d:"Wed 14 Apr",x:"About 20–25 min: 10 min easy bike or row, 250 m SkiErg at race effort, 10 wall balls, one light sled push, mobility. Skip it if anything feels sore. More carbohydrate from today.",ess:1},
+ {k:"rest",t:"Rest day before the race",d:"Thu 15 Apr",x:"Carbohydrate-rich familiar meals, kit packed, early night.",ess:1},
+ {k:"race",t:"RACE: HYROX Helsinki Doubles",d:"Fri 16 Apr, about 13:00",x:"Follow the Race tab: timeline, warm-up, pacing, split plan, fuel. The exact start time is not out yet.",ess:1},
+ {k:"r1",t:"Rest",d:"Sat–Sun",x:"Walking only.",ess:0}
 ];
 
-function WBF(n){return " Finisher: wall balls EMOM 15 reps × "+(n<=5?6:(n<=8?7:8))+" min (6 kg, 3 m target; catch high, drive with the legs).";}
+var WU="1.5 km easy, then ";
+var HOT="Easy, with 3 × 3 min at steady pace ("+PACE.steady+") spread through the run.";
+var PROG="Easy, with the last 15–20% at steady pace ("+PACE.steady+").";
+var EASY="Easy the whole way.";
+// Weeks 10–25 from 02 (runs strictly from the PDF). a: quality run [title, km, how]; r: easy run [km, note]; d: long run [km, title, how];
+// c: HYROX session [title, text, link: 1 = stations then easy run]; b: strength note, bt/bx: title/full text; b2: 0 optional, -1 none; wb: wall ball finisher after B
+var LEGS="Pull-ups or lat pulldown 3 × 8–10, bench or dumbbell press 3 × 8–10, overhead press 3 × 8, one-arm row 3 × 10, farmers carry 3 × 40 m, dead hangs 3 × 30 s, slow calf raises 3 × 15, 5–8 min core. Legs light: deadlift and split squat 2 sets each with at least 3 reps in reserve, nothing heavy. ";
+var PLAN={
+ 10:{a:["400 m Repeats",5,WU+"5 × 400 m at interval pace ("+PACE.int+", no quicker than 5:40) with 200 m jog after each, 0.5 km easy."],r:[5,"Done Mon 21 Dec at 6:45/km, average heart rate 135. Tick it off."],d:[8,"Progressive long run","6.5 km easy, then the last 1.5 km at "+PACE.steady+"."],
+  c:["Technique session","Short: SkiErg, rower, carries and light sled. No jumps."],co:1,bx:LEGS+"Upper body, pulling and grip from about 70% of normal loads.",b2:0},
+ 11:{a:["Rolling 400s",5.4,WU+"5 × 400 m at interval pace ("+PACE.int+", no quicker than 5:40) with 200 m jog after each, continuous, 0.9 km easy."],r:[7],d:[8,"Long run",EASY],
+  c:["Technique session","Short: SkiErg, rower, carries and light sled. No jumps."],bx:LEGS+"Upper body at normal loads if week 10 felt normal.",b2:0,wb:1},
+ 12:{a:["Fast 8-4-2s",7,WU+"2 rounds of 800 m, 400 m and 200 m at interval pace ("+PACE.int+", no quicker than 5:40) with 200 m jog after each, 1.5 km easy."],r:[7.5],d:[9,"Hotspot long run","Easy, with 3 × 3 min at steady pace ("+PACE.steady+", no quicker than 6:30) spread through the run."],
+  c:["Technique session","Short: all stations at light load. Burpee broad jumps 3 × 10 m if symptom-free."],bx:LEGS+"Upper body at normal loads, plus 2.5 kg on lifts that felt easy.",b2:0,wb:1},
+ 13:{a:["Drop Set",4.5,WU+"1 km and 600 m at interval pace ("+PACE.int+"), 400 m and 200 m at 5K pace ("+PACE.k5+"), 100 m walk between, 0.5 km easy."],r:[5.5],d:[6,"Long run",EASY],
+  c:["Checkpoint 1: sled and deadlift","50 m sled push for time (write down the real sled load). Then deadlift: build up to a solid set of 5, not all-out, only if the back is symptom-free that day. At least 2 days before or after the Drop Set and not the day before the long run."],
+  bt:"Checkpoint 1: strength tests",bx:"Bench press 5RM (ramp up, stop when form breaks), max strict pull-ups, then 100 wall balls for time (6 kg, rests allowed). Write all three into the Data tab.",b2:0},
+ 14:{a:["Progressive Run",8,"3 km easy, 2.5 km steady ("+PACE.steady+"), 1.5 km tempo ("+PACE.tempo+"), 1 km easy."],r:[7.5],d:[9,"Progressive long run",PROG],
+  c:["Heavy sled and carries","Heavy sled push and pull, carries 2 × 24–32 kg.",1],b:"Build loads, set from the week 13 tests.",b2:0,wb:1},
+ 15:{a:["Pyramid Intervals",8,WU+"200-400-600-800-600-400-200 m with 200 m jog between: 600–800 m at interval pace ("+PACE.int+"), the rest at 5K pace ("+PACE.k5+"). 2.1 km easy."],r:[8],d:[9,"Long run",EASY],
+  c:["All 8 stations","All 8 stations at about 50% volume.",1],b:"Build loads: heaviest week of the block.",b2:0,wb:1},
+ 16:{a:["500m Madness",9,WU+"8 × 500 m at 5K pace ("+PACE.k5+") with 200 m jog after each, 1.9 km easy."],r:[7.5],d:[10,"Progressive long run",PROG],
+  c:["Checkpoint 2: station tests","1,000 m SkiErg, 1,000 m row, 50 m sled push and 100 wall balls, each for time. Write them into the Data tab."],b:"One set fewer per exercise, no heavy deadlift.",b2:0},
+ 17:{a:["Rolling 300s",6,WU+"7 × 300 m at interval pace ("+PACE.int+") with 200 m jog after each, continuous, 1 km easy."],r:[6,"4 km of it is the half simulation’s 4 × 1 km. Add 2 km easy."],d:[7,"Long run",EASY],
+  c:["HALF SIMULATION","Runs 1–4 (4 × 1 km, part of this week’s 6 km easy run) and stations 1–4 at race load and your planned share. Record splits."],
+  bt:"Checkpoint 2: strength retests",bx:"Deadlift and squat 5RM, max strict pull-ups and dumbbell shoulder press. At least 2 days before the half simulation. Heavy deadlift and squat only if the back is symptom-free. Write the results into the Data tab.",b2:0},
+ 18:{a:["600m Madness",9,WU+"8 × 600 m at interval pace ("+PACE.int+") with 200 m jog after each, 1.1 km easy."],r:[7.5],d:[10,"Hotspot long run",HOT],
+  c:["Lunges and wall balls","4 rounds of lunges and wall balls.",1],b:"Specific loads.",b2:0,wb:1},
+ 19:{a:["600s into 200s",9,WU+"5 × 600 m at interval pace ("+PACE.int+"), then 6 × 200 m at 5K pace ("+PACE.k5+"), 200 m jog after each, 1.1 km easy."],r:[7.5],d:[11,"Long run",EASY],
+  c:["Sled, carry and wall balls","5 rounds of sled, carry and wall balls.",1],b:"Specific loads: peak strength week.",b2:0,wb:1},
+ 20:{a:["Tempo 3-2-1",9,WU+"3 km, 2 km and 1 km at tempo pace ("+PACE.tempo+") with 250 m jog between, 1 km easy."],r:[6.5],d:[12,"Progressive long run",PROG],
+  c:["Stations and transitions","Stations at moderate load. Practise transitions.",1],b:"Specific loads, no increase.",b2:0,wb:1},
+ 21:{a:["5km Time Trial",6,"1 km easy, then 5 km all-out but even. This is your 5K test: write the time and average and max heart rate into the Data tab."],r:[5],d:[7.5,"Long run",EASY],
+  c:["Technique session","Light technique on all stations."],b:"One set fewer per exercise.",b2:0},
+ 22:{a:["1k into Broken K’s",9,WU+"3 × 1 km at race pace ("+PACE.race+") with 200 m jog, then 2 × (500 m + 500 m) at race pace with 100 m walk after each 500 m, 1.5 km easy."],d:[13,"Progressive long run",PROG],
+  c:["FULL SIMULATION (8 km running)","8 × 1 km and your planned share of every station, ideally with your partner. It replaces this week’s 7.5 km easy run. Practise fuelling and transitions. Record splits."],b:"One set fewer per exercise, at least 2 days before the simulation.",b2:0},
+ 23:{a:["Rolling 500s",9,WU+"9 × 500 m at interval pace ("+PACE.int+") with 200 m jog after each, continuous, 1.2 km easy."],r:[6.5],d:[14,"Long run",EASY],
+  c:["Weakest stations","The 2–3 weakest stations from the simulation at race load. Last hard HYROX session.",1],b:"Specific loads: last heavy deadlift.",b2:0,wb:1},
+ 24:{a:["1km Repeats",9,WU+"5 × 1 km at race pace ("+PACE.race+") with 200 m jog after each, 1.5 km easy."],r:[7.5],d:[15,"Hotspot long run",HOT],
+  c:["Stations, low volume","3 stations at race load, low volume."],b:"",b2:0},
+ 25:{a:["Broken Miles",6,WU+"2 × (800 m + 800 m) at race pace ("+PACE.race+") with 100 m walk after each 800 m, 0.9 km easy."],r:[7.5],d:[8,"Long run",EASY],
+  c:["Stations, short and light","2–3 stations, short and light."],bx:"One short session: 2 sets each of the main pull, push and hinge at moderate weight. Nothing to failure.",b2:-1}
+};
+var ORDER=["Never the quality run and the HYROX session on consecutive days. Keep the long run off the day next to either where possible.","At least one day without running between runs.","No heavy deadlift or squat the day before the quality run, the HYROX session or the long run.","One full rest day, usually Sunday. Cold plunge or sauna is fine.","Running in a class is extra to the plan: choose classes with little running, or skip the running part.","Calf raises 3 times a week.","Short of time: drop core and mobility, then the second strength session, then do the HYROX session and the easy run in one visit. With 4 days: quality run, strength, HYROX session with the easy run, long run.","A missed session is not made up and does not move into the next week."];
+var STOP=["No running with fever, chest symptoms or illness symptoms below the neck. Restart after 48 h fever-free without medicine, with 2–3 easy runs of 20–30 min; no quality, heavy lifting or hard classes until 7 symptom-free days. Chest pain, palpitations, unusual breathlessness or dizziness: see a doctor.","Sharp pain, a pop, swelling or a changed stride: stop and see a physio or doctor. Leg numbness or weakness, or bladder or bowel changes: urgent care.","Achilles or back above 3/10, pain not settled within 24 h, new morning stiffness, or the back tightening rep by rep: end the fast part. Make the next run easy and a third shorter, or take the bike. Quality returns after 2 easy runs without symptoms.","Two such step-backs within 2 weeks: repeat the last week that went well. Pain beyond 1–2 weeks: physio visit.","Easy-run heart rate about 10 bpm or more above normal at the same pace, or two of sleep, soreness, mood and motivation at 2/5 or lower: easy running or rest that day."];
+function planSessions(n,w){
+  var p=PLAN[n], out=[], fewer=!!w[3]||n===16||n===22;
+  out.push({k:"A",t:"Quality run: "+p.a[0],d:p.a[1]+" km",x:p.a[2]+" Before you start: 5 min hip flexor and glute warm-up.",ess:1,cls:"Run outdoors or on the treadmill"});
+  if(p.r) out.push({k:"R",t:"Easy run",d:p.r[0]+" km",x:p.r[1]||("Easy, "+PACE.easy+". "+(p.c[2]?"Do it straight after the stations.":"Any day; it can also go on a second-strength day.")),ess:1,cls:"Outdoors"});
+  out.push({k:"D",t:p.d[1],d:p.d[0]+" km",x:p.d[2]+" Easy is "+PACE.easy+"; walk breaks are fine.",ess:1,cls:"Outdoors"});
+  out.push({k:"C",t:(/^(Checkpoint|HALF|FULL)/.test(p.c[0])?"":"HYROX session: ")+p.c[0],d:p.c[2]?"then the easy run":"",x:p.c[1]+(n===17||n===22?"":" No extra running: move between stations on the rower, SkiErg or bike.")+(p.c[2]?" Do the easy run straight after.":""),ess:p.co?0:1,cls:/SIMULATION/.test(p.c[0])?"Solo or with your partner":"Gym"});
+  out.push({k:"B",t:p.bt||"Strength",d:"",x:(p.bx||(BTXT[w[1]]+(n<24?" Slow calf raises 3 × 15.":"")+(p.b?" "+p.b:"")))+(p.wb?WBF(n):""),ess:1,cls:"Strength class or gym"});
+  if(p.b2>=0) out.push({k:"B2",t:"Strength, second session",d:"",x:B2TXT[w[1]].replace(" Optional.","")+(fewer?" One set fewer per exercise.":"")+(n===10?" About 70% of normal loads.":""),ess:0,cls:"Strength class or gym"});
+  out.push({k:"E",t:"Core and mobility",d:"",x:"Core & Mobility class, or 30 min easy bike plus core endurance (curl-up, side plank, bird dog). Skip it when tired.",ess:0,cls:"Core & Mobility class or home"});
+  return out;
+}
+
+function WBF(n){return " Finisher: wall balls EMOM 15 reps × "+(n<=5?6:(n<=8||n===11?7:8))+" min (6 kg, 3 m target; catch high, drive with the legs).";}
 function weekSessions(w){
   var n=w[0];
   if(n===1) return W1S;
@@ -325,15 +381,16 @@ function weekSessions(w){
     ];
   }
   if(n===26) return W26S;
+  if(n>=10) return planSessions(n,w);
   if(n>=8){
-    var o=OV[n]||{}, ltw=!!w[3], late=n>=17, wb=(n<=16&&n!==10), wbC=(n<=16&&n!==10&&n!==16);
+    var o=OV[n]||{};
     return [
-      {k:"B",t:o.Bt||"Strength",d:"Mon",x:o.B?(o.B+(n===8?WBF(n):"")):(BTXT[w[1]]+(ltw?" Lighter week: drop one set per exercise.":"")+(wb?WBF(n):"")),ess:1,cls:"Strength class or gym"},
-      {k:"A",t:o.At||"Run quality",d:"Tue",x:w[5],ess:1,cls:"Run class or solo"},
-      {k:"E",t:late?"Easy run and mobility":"Core and mobility",d:"Wed",x:late?ETXT:ETXT2,ess:0,cls:"Engine or Core & Mobility class"},
-      {k:"C",t:o.Ct||"HYROX-specific",d:"Thu",x:o.C||(w[6]+(wbC?WBF(n):"")),ess:1,cls:"Foundational / Power class or solo"},
-      {k:"B2",t:"Strength, second session",d:"Fri",x:o.B2||(B2TXT[w[1]]+(ltw?" Lighter week: drop one set per exercise.":"")),ess:(n<=23&&n!==10)?1:0,cls:"Strength class or gym"},
-      {k:"D",t:"Long easy run",d:"Sat",x:w[7]+" min at conversational pace (about 6:50–7:20/km)"+(n===15?", last 15 min steady (about 6:30–6:45/km).":". Walk breaks are fine.")+REST,ess:1,cls:"Outdoors"}
+      {k:"B",t:"Strength",d:"Mon",x:(o.B||BTXT[w[1]])+WBF(n),ess:1,cls:"Strength class or gym"},
+      {k:"A",t:"Run quality",d:"Tue",x:w[5],ess:1,cls:"Run class or solo"},
+      {k:"E",t:"Core and mobility",d:"Wed",x:ETXT2,ess:0,cls:"Engine or Core & Mobility class"},
+      {k:"C",t:"HYROX-specific",d:"Thu",x:w[6]+WBF(n),ess:1,cls:"Foundational / Power class or solo"},
+      {k:"B2",t:"Strength, second session",d:"Fri",x:B2TXT[w[1]],ess:1,cls:"Strength class or gym"},
+      {k:"D",t:"Long easy run",d:"Sat",x:w[7]+" min at conversational pace (about 6:50–7:20/km). Walk breaks are fine."+REST,ess:1,cls:"Outdoors"}
     ];
   }
   return [
@@ -346,9 +403,9 @@ function weekSessions(w){
 }
 
 var TESTS = [
- {id:"5k",l:"5K time trial",t:"Under 26:30 by wk 16",w:[1,8,16]},
+ {id:"5k",l:"5K time trial",t:"Under 26:30 (test in wk 21)",w:[1,8,16]},
  {id:"5khr",l:"5K avg / max HR",t:"",w:[1,8,16]},
- {id:"10k",l:"10K time trial",t:"Under 1:00:00",w:[16]},
+ {id:"10k",l:"10K time trial (no test planned)",t:"Under 1:00:00",w:[16]},
  {id:"dl",l:"Deadlift 5RM (kg)",t:"About 110",w:[1,8,16]},
  {id:"bp",l:"Bench 5RM (kg)",t:"About 80 (optional)",w:[1,8,16]},
  {id:"sq",l:"Squat 5RM (kg)",t:"",w:[1,8,16]},
@@ -383,9 +440,11 @@ var DPLAN = [
  {id:"d5",t:"Week 1, any morning",x:"Body composition scan, fasted"},
  {id:"d6",t:"By Sun 25 Oct",x:"Answer the background questions below and send me week 1 results"},
  {id:"d7",t:"Every Sunday",x:"Fill in the week log (actual km, feel, notes)"},
- {id:"d8",t:"21–27 Dec (week 10)",x:"Checkpoint 1: 5K, bench 5RM, pull-ups, wall balls, sled push, deadlift 5RM if the back is symptom-free"},
- {id:"d9",t:"1–7 Feb (week 16)",x:"Checkpoint 2: 10K, strength retest, all station benchmarks, second scan"},
- {id:"d10",t:"Weeks 17, 21, 23",x:"Simulations: write down every run and station split"},
+ {id:"d8",t:"11–17 Jan (week 13)",x:"Checkpoint 1: sled push, deadlift set of 5 if the back is symptom-free, bench 5RM, pull-ups, 100 wall balls"},
+ {id:"d9",t:"1–7 Feb (week 16)",x:"Checkpoint 2: all station benchmarks, second scan"},
+ {id:"d12",t:"8–14 Feb (week 17)",x:"Checkpoint 2: strength retests (deadlift and squat 5RM, pull-ups, dumbbell press). They go in the Wk 16–17 column"},
+ {id:"d13",t:"8–14 Mar (week 21)",x:"5K time trial, with average and max heart rate"},
+ {id:"d10",t:"Weeks 17 and 22",x:"Simulations: write down every run and station split"},
  {id:"d11",t:"Before week 12",x:"Agree the station split with your partner and check the official doubles rules"}
 ];
 
@@ -443,13 +502,18 @@ function renderTrack(){
     t.appendChild(b);
   });
 }
+var rulesOpen=true;
+var EARLY=["Your choice of the PDF’s distances goes above the physio’s advice for this week, so other leg work stays light.","No running in the HYROX session or classes; skip Run and Engine classes.","No fast rep quicker than 5:40/km and no steady part quicker than 6:30/km.","If the week feels heavy, drop the HYROX session first, then the second strength session.","At the end of the week, check Achilles, back and energy before the next step up."];
+var SAFE={10:["Big running weeks: keep the rest light",EARLY],11:["Big running weeks: keep the rest light",EARLY],12:["Big running weeks: keep the rest light",EARLY],
+ 24:["Biggest running week",["The PDF’s 31.5 km and 15 km long run go above the physio’s advice. Check with the physio and race strategist before this week."]]};
+function kmText(w){return w[0]>=10?w[2]+" km"+(w[0]===22?" with the simulation":w[0]===26?" plus the race":""):"about "+w[2]+" km";}
 function renderWeek(){
   var w=W[sel-1], ph=PH[w[1]];
   document.getElementById("wTitle").textContent="Week "+sel;
   var m=document.getElementById("wMeta"); m.textContent="";
   var p=el("span",{cls:"pill"},ph.name); p.style.background=ph.c; m.appendChild(p);
   if(sel===cur){var tw=el("span",{cls:"pill"},"This week"); tw.style.background="var(--ink)"; tw.style.color="var(--bg)"; tw.style.marginLeft="6px"; m.appendChild(tw);}
-  m.appendChild(document.createTextNode("  Starts "+fmt(wDate(sel))+" · about "+w[2]+" km running"+(w[3]?" · lighter week":"")));
+  m.appendChild(document.createTextNode("  Starts "+fmt(wDate(sel))+" · "+kmText(w)+(sel===22||sel===26?"":" running")+(w[3]?" · lighter week":"")));
   var f=document.getElementById("wFocus"); f.textContent=w[4]; f.style.borderLeftColor=ph.c;
   var box=document.getElementById("wSessions"); box.textContent="";
   weekSessions(w).forEach(function(s){
@@ -460,12 +524,18 @@ function renderWeek(){
     var body=el("div");
     var lab=el("span",{cls:"stitle"},s.t);
     body.appendChild(lab);
-    body.appendChild(el("span",{cls:"sday"},s.d));
+    if(s.d) body.appendChild(el("span",{cls:"sday"},s.d));
     if(!s.ess) body.appendChild(el("span",{cls:"tag"},"optional"));
     body.appendChild(el("div",{cls:"sdesc"},s.x));
     if(s.cls) body.appendChild(el("div",{cls:"note"},s.cls));
     card.appendChild(cb); card.appendChild(body); box.appendChild(card);
   });
+  var goals=sel>=10&&sel<=25;
+  document.getElementById("wAny").textContent=goals?"Goals for the week: any day, any order that follows the rules below the sessions.":"";
+  var sf=document.getElementById("wSafe"); sf.textContent="";
+  if(SAFE[sel]){var sc=el("div",{cls:"card"}); sc.style.borderColor="var(--spec)"; sc.style.borderWidth="2px"; sc.appendChild(el("h3",null,SAFE[sel][0])); sc.appendChild(block(["ul",SAFE[sel][1]])); sf.appendChild(sc);}
+  var rl=document.getElementById("wRules"); rl.textContent="";
+  if(goals){var rd=el("details"); rd.open=rulesOpen; rd.addEventListener("toggle",function(){rulesOpen=rd.open;}); rd.appendChild(el("summary",null,"Order rules for the week")); rd.appendChild(block(["ul",ORDER])); rl.appendChild(rd); var sd=el("details"); sd.appendChild(el("summary",null,"When to stop or step back")); sd.appendChild(block(["ul",STOP])); rl.appendChild(sd);}
   var lg=state.log["w"+sel]||{};
   var km=document.getElementById("logKm"); km.value=lg.km||"";
   var nt=document.getElementById("logNote"); nt.value=lg.note||"";
@@ -491,13 +561,14 @@ function renderPlan(){
     var b=el("button",{cls:"wk"+(n===cur?" current":"")});
     var nn=el("span",{cls:"n"},String(n)); nn.style.color=PH[w[1]].c;
     var mid=el("span"); mid.appendChild(el("div",null,w[4]));
-    mid.appendChild(el("div",{cls:"p"},fmt(wDate(n))+" · "+PH[w[1]].name+" · about "+w[2]+" km"+(w[3]?" · lighter":"")));
+    mid.appendChild(el("div",{cls:"p"},fmt(wDate(n))+" · "+PH[w[1]].name+" · "+kmText(w)+(w[3]?" · lighter":"")));
     b.appendChild(nn); b.appendChild(mid); b.appendChild(el("span",{cls:"prog"},dn[0]+"/"+dn[1]));
     b.addEventListener("click",function(){sel=n;show("t-week");renderAll();toTop();});
     box.appendChild(b);
   });
 }
 
+function wkLab(id,wk){return wk===8?13:wk===16?(/^5k/.test(id)?21:"16–17"):wk;}
 function renderData(){
   var dp=document.getElementById("dataPlan"); dp.textContent="";
   DPLAN.forEach(function(it){
@@ -509,7 +580,7 @@ function renderData(){
   });
   var tb=document.getElementById("testTbl"); tb.textContent="";
   var thead=el("thead"), hr=el("tr");
-  ["Test","Wk 1","Wk 10","Wk 16","Target"].forEach(function(h){hr.appendChild(el("th",null,h));});
+  ["Test","Wk 1","Wk 13","Wk 16–17","Target"].forEach(function(h){hr.appendChild(el("th",null,h));});
   thead.appendChild(hr); tb.appendChild(thead);
   var tbody=el("tbody");
   TESTS.forEach(function(t){
@@ -517,7 +588,7 @@ function renderData(){
     [1,8,16].forEach(function(wk){
       var td=el("td");
       if(t.w.indexOf(wk)>=0){
-        var inp=el("input",{type:"text","aria-label":t.l+" week "+(wk===8?10:wk)}); inp.value=state.tests[t.id+"@"+wk]||"";
+        var inp=el("input",{type:"text","aria-label":t.l+" week "+wkLab(t.id,wk)}); if(wk===16&&/^5k/.test(t.id))inp.placeholder="Wk 21"; inp.value=state.tests[t.id+"@"+wk]||"";
         inp.addEventListener("input",function(){state.tests[t.id+"@"+wk]=inp.value;save();});
         td.appendChild(inp);
       } else td.textContent="";
@@ -539,7 +610,7 @@ document.getElementById("copyBtn").addEventListener("click",function(){
   var lines=["HYROX results update ("+new Date().toLocaleDateString("en-GB")+")",""];
   [1,8,16].forEach(function(wk){
     var any=TESTS.filter(function(t){return state.tests[t.id+"@"+wk];});
-    if(any.length){lines.push("Week "+(wk===8?10:wk)+" tests:"); any.forEach(function(t){lines.push("- "+t.l+": "+state.tests[t.id+"@"+wk]);}); lines.push("");}
+    if(any.length){lines.push("Week "+(wk===8?13:(wk===16?"16–17":wk))+" tests:"); any.forEach(function(t){lines.push("- "+t.l+(wk===16&&/^5k/.test(t.id)?" (week 21)":"")+": "+state.tests[t.id+"@"+wk]);}); lines.push("");}
   });
   var qs=INFO.filter(function(q){return state.info[q.id];});
   if(qs.length){lines.push("Background:"); qs.forEach(function(q){lines.push("- "+q.q+" "+state.info[q.id]);}); lines.push("");}
@@ -557,19 +628,20 @@ function renderGuide(){
   var g=document.getElementById("guide"); g.textContent="";
   var sections=[
    ["Running paces (reset at each checkpoint)",[
-     ["table",[["Effort","Feel","Pace"],["Easy","Full sentences","6:50–7:20/km"],["Steady","Comfortable, purposeful","6:30–6:45/km"],["Brisk (re-entry, week 8)","Quick but relaxed, not hard","5:35–5:50/km"],["5K pace","Hard but controlled, 3 min reps","5:25–5:35/km"],["Tempo","Short sentences","5:50–6:05/km (provisional until Checkpoint 1, week 10)"],["Interval","Hard, 1 km repeats","5:40–5:50/km"],["Race pace","Provisional","6:05–6:20/km"]]],
+     ["table",[["Effort","Feel","Pace"],["Easy","Full sentences","6:50–7:20/km"],["Steady","Comfortable, purposeful","6:30–6:45/km"],["Brisk (re-entry, week 8)","Quick but relaxed, not hard","5:35–5:50/km"],["5K pace","Hard but controlled: 200–500 m and 3 min reps","5:25–5:35/km"],["Tempo","Short sentences","5:50–6:05/km (provisional until the 5K time trial, week 21)"],["Interval","Hard: 600 m–1 km reps and rolling sessions","5:40–5:50/km"],["Race pace","Provisional","6:05–6:20/km"]]],
      ["ul",["Add 4–6 × 20 s relaxed strides after one easy run a week.","Cadence about 170–180 steps/min, landing under the hips.","After a station: run the first 200–300 m at the pace you can hold for the whole km."]]]],
-   ["Re-entry rules (weeks 8–9)",[[
-     "ul",["Your last logged run was 6 Nov: weeks 8 and 9 are a return to running, not a continuation of week 7.","Before every session check Achilles and lower back: 0–3/10 and no extra morning stiffness. Above 3/10, or the back tightens during a run: that session becomes easy running or bike only, and tell the physio.","Quality runs stay at the paces in the session text: never faster to catch up.","Strength: loads from Fri 4 Dec; add 2.5 kg only on lifts that felt easy. Heavy deadlifts and squats only if the back is symptom-free.","A missed session is not made up or stacked onto the next day: continue with the next planned session."]]]],
+   ["How the runs work (weeks 10–26)",[["ul",["The runs are the PDF’s own sessions and distances: a quality run, an easy run and a long run, on any days. The paces and how to run each session come from your running coach.","Rolling sessions are continuous: jog the recoveries, don’t stop.","Progressive long run: easy, with the last 15–20% at steady pace.","Hotspot long run: easy, with 3 × 3 min at steady pace spread through the run.","Do the 5 min hip flexor and glute warm-up before every quality run.","Lighter weeks: 13, 17 and 21. The biggest week is week 24 (31.5 km, 15 km long run).","Weeks 10–12 and 24 are above the physio’s advice and the 10% guideline. That was your choice, so take the stop signs seriously.","Missed runs are not made up."]]]],
+   ["When to stop or step back",[["ul",STOP]]],
+   ["Restart rules (weeks 10–13)",[["ul",["Weeks 10–12: no running in the HYROX session or classes; skip Run and Engine classes.","Weeks 10–12: legs light in strength (2 sets, at least 3 reps in reserve), no heavy deadlift or squat, at most 2 strength sessions. If the week feels heavy, drop the HYROX session first, then the second strength session.","Jumps: none in weeks 10–11. Burpee broad jumps 3 × 10 m from week 12 if symptom-free. No box jumps or skipping until the physio clears them.","Calf raises 3 times a week.","No strength or station tests before week 13. From week 13, leg loads go up only if weeks 10–12 went without a step-back."]]]],
    ["Station progressions",[
      ["table",[["Station","Phase 1","Phase 2","Phase 3"],["SkiErg","4 × 250 m easy-mod","4 × 500 m target pace","1,000 m after a run"],["Sled push","4 × 25 m at 50%","4 × 25 m at 152 kg","2 × 25 m after 1 km"],["Sled pull","4 × 25 m light","4 × 25 m at 80–100%","2 × 25 m tired grip"],["Burpee broad jumps","4 × 10 m","4 × 20 m","40 m then run"],["Row","4 × 250 m","2 × 500 m target","1,000 m after a run"],["Farmers carry","4 × 50 m, 2 × 20 kg","4 × 50 m, 2 × 24 kg+","100 m unbroken"],["Sandbag lunges","4 × 25 m, 10–15 kg","4 × 25 m, 20 kg","50 m after a run"],["Wall balls","5 × 10","5 × 15","Sets of 15–20 after a run"]]],
-     ["ul",["Every station at least once every 10 days.","Wall balls at the end of a session, never fresh.","Weigh your gym’s sled: race loads are 152 kg push and 103 kg pull in total."]]]],
-   ["Strength targets by week 16",[["ul",["Deadlift 5RM about 110 kg (from 90), bench at maintenance (5RM about 80 kg is optional).","12 strict pull-ups, or 8 with 10 kg added.","2 × 24 kg farmers carry for 100 m unbroken, then 2 × 32 kg for 50 m.","Grip is your weak link: dead hangs in every strength session.","Add load when all sets hit the top of the rep range with 1–3 reps in reserve."]]]],
+     ["ul",["Every station at least once every 10 days.","Runs belong only in the two simulations. Otherwise do the easy run straight after the stations in the weeks that say so.","Wall balls at the end of a session, never fresh.","Weigh your gym’s sled: race loads are 152 kg push and 103 kg pull in total."]]]],
+   ["Strength targets (retest in week 17)",[["ul",["Deadlift 5RM about 110 kg (from 90), bench at maintenance (5RM about 80 kg is optional).","12 strict pull-ups, or 8 with 10 kg added.","2 × 24 kg farmers carry for 100 m unbroken, then 2 × 32 kg for 50 m.","Grip is your weak link: dead hangs in every strength session.","Add load when all sets hit the top of the rep range with 1–3 reps in reserve."]]]],
    ["Food and drink",[["table",[["What","Daily guide"],["Energy","Training day about 2,870 kcal, rest day about 2,350 kcal; never below 1,990"],["Protein","Training day 204–216 g, rest day 182–196 g, in 5 meals"],["Carbohydrate","Training day 329–351 g, rest day 227–242 g; never cut before or after key sessions"],["Fluids","Pale-yellow urine, about 2.5–3.5 L"],["Caffeine","One coffee is fine; test 3 mg/kg (about 275 mg) before hard sessions"]]],["ul",["Carb-rich meal 2–3 h before hard sessions, or a banana 45–60 min before.","Over 75 min: 30–60 g carbohydrate per hour, the same products you will race with.","After hard sessions: 30–40 g protein with carbohydrate within an hour."]]]],
    ["Recovery and warning signs",[["ul",["Readiness check before hard sessions: rate sleep, soreness, mood and motivation 1–5. Two or more at 2 or below = easy aerobic day instead.","Sleep 7–8 h, 8 h+ in heavy weeks, same wake time daily.","Mobility twice a week: hips, ankles, thoracic spine, shoulders.","Cold plunge or sauna on the rest day is fine: recovery, not a session.","Sharp pain, pain that worsens as you warm up, or a changed movement: stop and see a physio.","Niggle over 48 h: swap running for bike, row or SkiErg until it settles.","Fever or chest symptoms: no training; return at 50% for two sessions."]]]],
-   ["Achilles: return to running",[["ul",["Since 4 Nov the physio has allowed running quality (tempo, intervals). Running volume still rises at most about 10% a week.","Pain rule: up to 3/10 during a run, settles within 24 h, no extra stiffness the next morning. If any part fails, go back to easy running for a few days and tell the physio.","Jumps: follow the session text. Burpee broad jumps in short sets (for example 3 × 10 m) in week 8; normal sets only if pain stays at 3/10 or less. No box jumps or skipping until the physio clears them; lighter sled push and lunges.","Calf raises 2–3 times a week: slow, straight and bent knee, 3–4 × 15, adding weight as it gets easy.","See a physio if pain lasts beyond 1–2 weeks, is worse in the morning, or the tendon is swollen. Sudden sharp pain or a pop: stop and get it checked straight away."]]]],
+   ["Achilles: return to running",[["ul",["Since 4 Nov the physio has allowed running quality (tempo, intervals). Running volume follows the PDF plan.","Pain rule: up to 3/10 during a run, settles within 24 h, no extra stiffness the next morning. If any part fails, go back to easy running for a few days and tell the physio.","Jumps: follow the session text. None in weeks 10–11. Burpee broad jumps 3 × 10 m from week 12 if symptom-free. No box jumps or skipping until the physio clears them; lighter sled push and lunges.","Calf raises 2–3 times a week: slow, straight and bent knee, 3–4 × 15, adding weight as it gets easy.","See a physio if pain lasts beyond 1–2 weeks, is worse in the morning, or the tendon is swollen. Sudden sharp pain or a pop: stop and get it checked straight away."]]]],
    ["Lower back: running and lifting",[["ul",["Quality runs are allowed when the back is symptom-free. If the tightness returns, stop the session.","Run outdoors when possible, or on the treadmill at 1% incline without holding the rails. Stopping to stretch is allowed.","Daily 5–10 min mobility: hip flexors, glutes, cat-cow, knee-to-chest.","Core endurance 3 times a week: curl-up, side plank, bird dog.","Heavy deadlifts and squats only when the back is symptom-free.","See a physio if it recurs on 2–3 runs, lasts beyond 1–2 weeks or gets worse. Leg numbness, weakness, or bladder or bowel changes: urgent care."]]]],
-   ["When life gets busy",[["ul",["Drop session E first, then shorten strength.","Protect C and D, then A.","Never put A and C on consecutive days; keep one full rest day (Sunday).","A missed session is not made up or stacked onto the next day."]]]]
+   ["When life gets busy",[["ul",["Drop core and mobility first, then the second strength session, then do the HYROX session and the easy run in one visit.","With 4 days: quality run, strength, HYROX session with the easy run, long run.","Never put the quality run and the HYROX session on consecutive days; keep one full rest day, usually Sunday.","A missed session is not made up or stacked onto the next day."]]]]
   ];
   sections.forEach(function(s,i){
     var d=el("details"); if(i===0)d.open=true; d.appendChild(el("summary",null,s[0]));
@@ -598,6 +670,7 @@ function renderRace(){
    ["Pacing",[["table",[["Segment","Plan"],["Runs 1–3","Race pace or 5–10 s slower; should feel too easy"],["Runs 4–6","Hold race pace even with heavy legs"],["Runs 7–8","Push only if form holds"],["Stations","Steady; nothing all-out before station 6"],["Roxzone","Brisk walk or jog, never stand"]]],["ul",["You are the faster runner: hold the pair back for the first 3 km."]]]],
    ["Draft station split (test in simulations)",[["table",[["Station","Split"],["SkiErg","Alternate 250 m, you first and last"],["Sled push","Partner takes more"],["Sled pull","Even, swap at 12.5 m"],["Burpee broad jumps","Alternate 10 m"],["Row","Alternate 250 m"],["Farmers carry","Partner more, swap at 25–50 m"],["Lunges","Partner more, swap at 25 m"],["Wall balls","Alternate sets of 10–15"]]],["ul",["Check the official doubles rules before you fix the split."]]]],
    ["Warm-up (finish 5–10 min before start)",[["ul",["5 min easy jog, 3–4 strides.","Leg swings, hip openers, thoracic rotations, arm circles.","2 × 30 s SkiErg or row at moderate effort, 5 wall balls, one light sled push.","Stay warm, sip water."]]]],
+   ["Race-day timeline (provisional, 13:00 start)",[["table",[["Time","What"],["07:30–08:00","Normal breakfast"],["10:00","Last main meal, 3 h before: familiar, carbohydrate-rich, low in fat and fibre"],["11:00–13:00","300–500 ml fluid with salt, in small sips"],["11:30","At the venue: check-in, bag drop, look at the course (check the official arrival time)"],["12:25–12:50","Warm-up as above, then stay warm"],["12:40–12:45","Gel, if tested in the simulations"],["13:00","Start; hold back on runs 1–3"]]],["ul",["Friday 16 April. The exact start time is not out yet: shift every time when it is.","Rehearse the 10:00 meal, gel and warm-up in the full simulation (week 22), ideally with a start around 13:00."]]]],
    ["Fuel",[["ul",["Last 2–3 days: more carbohydrate (about 6–8 g/kg), moderate fibre and fat, nothing new.","Familiar breakfast 3 h before; 300–500 ml fluid with salt over 2 h.","Gel 15–20 min before the start; one or two during (about 25 and 55 min) if tested.","After: carbs, protein, salt and fluid within an hour."]]]]
   ];
   secs.forEach(function(s,i){var d=el("details"); if(i===0)d.open=true; d.appendChild(el("summary",null,s[0])); var inner=el("div"); s[1].forEach(function(b){inner.appendChild(block(b));}); d.appendChild(inner); r.appendChild(d);});
